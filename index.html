@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipping Lives — Children's Ministry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #131c4a;
+    --navy-deep: #0a0f2e;
+    --navy-soft: #1e2a63;
+    --gold: #e8a935;
+    --gold-light: #f4cb72;
+    --gold-deep: #c98a1f;
+    --cream: #faf3e3;
+    --cream-warm: #f2e4c4;
+    --white: #fffdf8;
+    --blue: #3563a8;
+    --ink: #1c2036;
+    --line: #e6dcc2;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Karla', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+  .eyebrow{
+    font-family:'Karla', sans-serif; font-weight:700;
+    letter-spacing:0.2em; text-transform:uppercase; font-size:0.7rem;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+
+  /* ================= FLOATING PILL NAV ================= */
+  .nav-shell{
+    position:sticky; top:0; z-index:100;
+    padding:1.1rem 1.5rem 0;
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--navy-deep);
+    border-radius:100px;
+    padding:0.6rem 0.6rem 0.6rem 1.1rem;
+    box-shadow:0 12px 30px rgba(10,15,46,0.25);
+    border:1px solid rgba(232,169,53,0.3);
+  }
+  .brand{display:flex; align-items:center; gap:0.6rem;}
+  .brand-mark{width:36px; height:36px; object-fit:contain;}
+  .brand-text{color:var(--cream); font-size:0.98rem; letter-spacing:0.01em; font-weight:600;}
+  .brand-text b{color:var(--gold-light); font-family:'Bricolage Grotesque',sans-serif;}
+  nav.links{display:flex; gap:1.8rem; align-items:center;}
+  nav.links a{
+    color:var(--cream); font-weight:600; font-size:0.85rem;
+    letter-spacing:0.02em;
+  }
+  nav.links a:hover{color:var(--gold-light);}
+  .nav-cta{
+    background:var(--gold); color:var(--navy-deep) !important;
+    padding:0.65rem 1.3rem; border-radius:100px;
+    font-weight:700 !important; font-size:0.82rem !important;
+  }
+  .nav-cta:hover{background:var(--gold-light);}
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:0.5rem;}
+  .burger span{width:22px; height:2.5px; background:var(--cream); border-radius:2px;}
+
+  /* ================= HERO — asymmetric collage ================= */
+  .hero{
+    position:relative;
+    padding:3.5rem 1.5rem 0;
+    max-width:1280px; margin:0 auto;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1fr 0.95fr;
+    gap:2.5rem; align-items:center;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    color:var(--gold-deep); margin-bottom:1.2rem;
+  }
+  .hero-eyebrow::before{content:"✦"; color:var(--gold);}
+  .hero h1{
+    font-size:clamp(2.6rem, 4.6vw, 4rem);
+    color:var(--navy-deep);
+  }
+  .hero h1 .accent{
+    color:var(--gold-deep);
+    font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+  }
+  .hero p.lede{
+    margin-top:1.3rem; font-size:1.08rem; line-height:1.65;
+    max-width:44ch; color:#5c5a4d;
+  }
+  .vbs-date-pill{
+    display:inline-flex; align-items:center; gap:0.55rem;
+    background:var(--white); color:var(--navy-deep);
+    padding:0.6rem 1.15rem; border-radius:100px;
+    font-size:0.84rem; font-weight:600; margin-top:1.6rem;
+    border:1.5px solid var(--line);
+    box-shadow:0 6px 16px rgba(19,28,74,0.08);
+  }
+  .vbs-date-pill b{font-weight:800; color:var(--gold-deep);}
+  .hero-ctas{display:flex; gap:1rem; margin-top:2rem; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    padding:0.9rem 1.6rem; border-radius:100px;
+    font-weight:700; font-size:0.9rem;
+    cursor:pointer; border:2px solid transparent; transition:all 0.22s ease;
+  }
+  .btn-navy{background:var(--navy-deep); color:var(--cream);}
+  .btn-navy:hover{background:var(--navy-soft); transform:translateY(-2px);}
+  .btn-outline{border-color:var(--navy-deep); color:var(--navy-deep);}
+  .btn-outline:hover{background:var(--navy-deep); color:var(--cream); transform:translateY(-2px);}
+
+  /* hero collage */
+  .hero-collage{position:relative; height:460px;}
+  .collage-blob{
+    position:absolute; border-radius:40% 60% 55% 45% / 45% 40% 60% 55%;
+    background:var(--gold-light); z-index:0;
+    top:0; right:0; width:88%; height:88%;
+    opacity:0.55;
+  }
+  .collage-card-main{
+    position:absolute; top:6%; left:6%; width:78%; z-index:2;
+    background:var(--navy-deep); border-radius:32px;
+    padding:2rem; box-shadow:0 30px 60px rgba(10,15,46,0.35);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .collage-card-main img{width:100%; max-width:280px;}
+  .collage-note{
+    position:absolute; bottom:2%; right:0; z-index:3;
+    background:var(--white); border-radius:22px; padding:1.1rem 1.3rem;
+    box-shadow:0 20px 45px rgba(19,28,74,0.18);
+    max-width:220px; border:1.5px solid var(--line);
+  }
+  .collage-note .stars{color:var(--gold-deep); font-size:0.9rem; letter-spacing:0.15em; margin-bottom:0.3rem;}
+  .collage-note p{font-family:'Fraunces',serif; font-style:italic; font-size:0.92rem; color:var(--navy-deep); line-height:1.4;}
+  .collage-tag{
+    position:absolute; top:0; left:0; z-index:3;
+    background:var(--gold); color:var(--navy-deep);
+    border-radius:16px; padding:0.7rem 1rem;
+    font-weight:800; font-size:0.78rem; text-align:center;
+    box-shadow:0 15px 30px rgba(232,169,53,0.4);
+    border:2px solid var(--navy-deep);
+  }
+  .collage-tag span{display:block; font-size:1.3rem; margin-top:0.1rem;}
+
+  /* trust / pillar ticker strip */
+  .ticker-wrap{
+    margin-top:4rem; overflow:hidden;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:1.3rem 0;
+  }
+  .ticker-track{
+    display:flex; gap:3rem; width:max-content;
+    animation:scroll-ticker 26s linear infinite;
+  }
+  .ticker-track span{
+    font-family:'Bricolage Grotesque',sans-serif; font-weight:700;
+    font-size:1rem; color:var(--navy-deep); white-space:nowrap;
+    display:flex; align-items:center; gap:0.8rem;
+  }
+  .ticker-track span::after{content:"✦"; color:var(--gold);}
+  @keyframes scroll-ticker{
+    from{transform:translateX(0);} to{transform:translateX(-50%);}
+  }
+
+  /* ================= SECTION SHELL ================= */
+  section{position:relative; padding:6rem 1.5rem;}
+  .section-inner{max-width:1180px; margin:0 auto; position:relative;}
+  .section-head{max-width:640px; margin-bottom:3.2rem;}
+  .section-head.center{text-align:center; margin-left:auto; margin-right:auto;}
+  .section-head .eyebrow{color:var(--gold-deep);}
+  .section-head h2{font-size:clamp(1.9rem, 3.2vw, 2.6rem); margin-top:0.6rem; color:var(--navy-deep);}
+  .section-head p{margin-top:1rem; color:#5c5a4d; font-size:1.03rem; line-height:1.6;}
+
+  /* ================= PHILOSOPHY / EDITORIAL ================= */
+  .philosophy{background:var(--white);}
+  .philo-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:3.5rem; align-items:center;}
+  .philo-quote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:500;
+    font-size:clamp(1.5rem,2.6vw,2.1rem); color:var(--navy-deep); line-height:1.45;
+  }
+  .philo-quote .mark{color:var(--gold); font-size:2.5rem; line-height:0.5; display:block; margin-bottom:0.8rem;}
+  .philo-side{
+    background:var(--cream-warm); border-radius:28px; padding:2.6rem;
+    border:1.5px solid var(--line);
+  }
+  .philo-side .eyebrow{color:var(--gold-deep); margin-bottom:0.8rem;}
+  .philo-side h3{font-size:1.4rem; color:var(--navy-deep); margin-bottom:0.9rem;}
+  .philo-side p{color:#5c5a4d; line-height:1.65; font-size:0.98rem;}
+  .philo-ref{margin-top:1.4rem; font-weight:800; color:var(--gold-deep); font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase;}
+
+  /* ================= PILLARS — staggered cards ================= */
+  .pillars{background:var(--cream);}
+  .pillar-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:1.6rem;}
+  .pillar-card{
+    background:var(--white); border-radius:24px; padding:2.2rem 1.6rem;
+    border:1.5px solid var(--line);
+    box-shadow:0 20px 40px rgba(19,28,74,0.06);
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pillar-card:nth-child(odd){transform:translateY(-14px);}
+  .pillar-card:hover{transform:translateY(-20px); box-shadow:0 30px 50px rgba(19,28,74,0.12);}
+  .pillar-icon{
+    width:58px; height:58px; border-radius:18px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:1.3rem;
+  }
+  .pillar-card:nth-child(1) .pillar-icon{background:var(--navy-deep);}
+  .pillar-card:nth-child(2) .pillar-icon{background:var(--gold);}
+  .pillar-card:nth-child(3) .pillar-icon{background:var(--blue);}
+  .pillar-card:nth-child(4) .pillar-icon{background:var(--navy-deep);}
+  .pillar-card h3{font-size:1.05rem; color:var(--navy-deep); margin-bottom:0.6rem;}
+  .pillar-card p{font-size:0.9rem; color:#63604f; line-height:1.55;}
+
+  /* ================= VBS RHYTHM — horizontal timeline ================= */
+  .vbs-section{background:var(--navy-deep); color:var(--cream);}
+  .vbs-section .section-head h2{color:var(--white);}
+  .vbs-section .section-head p{color:#c7cae0;}
+  .vbs-section .eyebrow{color:var(--gold-light);}
+  .vbs-dates-row{display:flex; gap:1rem; margin-top:1.6rem; flex-wrap:wrap;}
+  .vbs-dates-row div{
+    background:rgba(250,243,227,0.06); border:1px solid rgba(232,169,53,0.4);
+    border-radius:14px; padding:0.8rem 1.4rem;
+  }
+  .vbs-dates-row div span{display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-light); margin-bottom:0.2rem; font-weight:700;}
+  .vbs-dates-row div b{font-size:1rem;}
+
+  .timeline{position:relative; margin-top:1rem;}
+  .timeline-line{
+    position:absolute; top:26px; left:0; right:0; height:2px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 18px);
+    display:none;
+  }
+  .timeline-track{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1.4rem;
+  }
+  .day-node{
+    background:rgba(250,243,227,0.04);
+    border:1.5px solid rgba(232,169,53,0.3);
+    border-radius:24px; padding:1.6rem; cursor:pointer;
+    transition:background 0.25s ease, border-color 0.25s ease;
+  }
+  .day-node:hover, .day-node.open{background:rgba(250,243,227,0.09); border-color:var(--gold);}
+  .day-node-top{display:flex; align-items:center; gap:0.9rem; margin-bottom:0.9rem;}
+  .day-num{
+    width:44px; height:44px; border-radius:50%; flex-shrink:0;
+    background:var(--gold); color:var(--navy-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1.1rem; font-family:'Bricolage Grotesque',sans-serif;
+  }
+  .day-node-top .day-eyebrow{font-size:0.62rem; color:var(--gold-light); letter-spacing:0.1em; text-transform:uppercase; font-weight:700;}
+  .day-node h4{font-size:1.02rem; color:var(--white); margin-top:0.15rem;}
+  .day-key{font-size:0.85rem; color:#c7cae0; line-height:1.5; font-style:italic; font-family:'Fraunces',serif;}
+  .day-body{max-height:0; overflow:hidden; transition:max-height 0.4s ease;}
+  .day-body-inner{padding-top:1.1rem; margin-top:1.1rem; border-top:1px dashed rgba(232,169,53,0.35);}
+  .activity{margin-bottom:1rem;}
+  .activity:last-child{margin-bottom:0;}
+  .activity .tag{
+    display:inline-block; font-size:0.63rem; font-weight:700; letter-spacing:0.07em;
+    text-transform:uppercase; padding:0.22rem 0.6rem; border-radius:100px; margin-bottom:0.5rem;
+  }
+  .activity.large .tag{background:var(--gold); color:var(--navy-deep);}
+  .activity.small .tag{background:var(--blue); color:var(--white);}
+  .activity h5{font-size:0.9rem; color:var(--white); margin-bottom:0.35rem; font-family:'Bricolage Grotesque',sans-serif;}
+  .activity p{font-size:0.82rem; line-height:1.5; color:#c7cae0;}
+  .activity p.connection{margin-top:0.4rem; font-style:italic; color:var(--gold-light); font-family:'Fraunces',serif; font-size:0.8rem;}
+
+  /* ================= TESTIMONIAL-STYLE STRIP ================= */
+  .quotes-strip{background:var(--cream-warm);}
+  .quotes-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1.6rem;}
+  .quote-card{
+    background:var(--white); border-radius:22px; padding:2rem;
+    border:1.5px solid var(--line);
+  }
+  .quote-card .stars{color:var(--gold-deep); margin-bottom:1rem; font-size:0.95rem; letter-spacing:0.2em;}
+  .quote-card p{font-family:'Fraunces',serif; font-style:italic; color:var(--navy-deep); font-size:1.02rem; line-height:1.55;}
+  .quote-card .who{margin-top:1.1rem; font-family:'Karla',sans-serif; font-style:normal; font-weight:700; font-size:0.85rem; color:var(--gold-deep);}
+
+  /* ================= CTA BANNER ================= */
+  .cta-banner-wrap{padding:0 1.5rem;}
+  .cta-banner{
+    max-width:1180px; margin:0 auto;
+    background:var(--navy-deep); border-radius:36px;
+    padding:4rem 3rem; text-align:center; color:var(--cream);
+    position:relative; overflow:hidden;
+  }
+  .cta-banner::before{
+    content:""; position:absolute; top:-40%; right:-10%; width:400px; height:400px;
+    background:radial-gradient(circle, rgba(232,169,53,0.25), transparent 70%);
+  }
+  .cta-banner h2{color:var(--white); font-size:clamp(1.8rem,3vw,2.5rem); position:relative;}
+  .cta-banner p{margin:1rem auto 2rem; max-width:44ch; color:#c7cae0; position:relative;}
+  .cta-btns{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative;}
+
+  /* ================= FOOTER ================= */
+  footer{background:var(--navy-deep); color:var(--cream); padding:3.5rem 1.5rem 1.8rem; margin-top:2rem;}
+  .footer-inner{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:2.5rem; padding-bottom:2.5rem; border-bottom:1px solid rgba(250,243,227,0.15);}
+  .footer-brand{display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem;}
+  .footer-brand img{width:34px; height:34px;}
+  .footer-brand span{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; color:var(--white);}
+  .footer-col p{color:#a9adca; font-size:0.9rem; line-height:1.6; max-width:32ch;}
+  .footer-col h5{font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-light); margin-bottom:1rem;}
+  .footer-col a{display:block; color:#c7cae0; font-size:0.9rem; margin-bottom:0.7rem;}
+  .footer-col a:hover{color:var(--gold-light);}
+  .footer-bottom{max-width:1180px; margin:1.6rem auto 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;}
+  .footer-tag{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:0.12em; font-size:0.85rem; text-transform:uppercase;}
+  .footer-tag .g{color:var(--gold);}
+  .fine{font-size:0.78rem; color:#8d92b8;}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-collage{height:380px; margin-top:1rem;}
+    .philo-grid{grid-template-columns:1fr;}
+    .pillar-grid{grid-template-columns:1fr 1fr;}
+    .pillar-card:nth-child(odd){transform:none;}
+    .timeline-track{grid-template-columns:1fr 1fr;}
+    .quotes-grid{grid-template-columns:1fr;}
+    .footer-inner{grid-template-columns:1fr; gap:2rem;}
+  }
+  @media (max-width: 640px){
+    nav.links{
+      position:fixed; top:80px; left:1.5rem; right:1.5rem; background:var(--navy-deep);
+      flex-direction:column; padding:1.4rem; gap:1.1rem; border-radius:24px;
+      border:1px solid rgba(232,169,53,0.3);
+      transform:translateY(-150%); transition:transform 0.3s ease; z-index:99;
+    }
+    nav.links.open{transform:translateY(0);}
+    .burger{display:flex;}
+    .pillar-grid{grid-template-columns:1fr;}
+    .timeline-track{grid-template-columns:1fr;}
+    .cta-banner{padding:3rem 1.6rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav-shell">
+  <div class="nav-wrap">
+    <div class="brand">
+      <img class="brand-mark" src="data:image/png;base64,SHIELD_B64" alt="Equipping Lives shield mark">
+      <div class="brand-text">EQUIPPING <b>LIVES</b></div>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="#philosophy">About</a>
+      <a href="#pillars">Pillars</a>
+      <a href="#vbs">VBS 2026</a>
+      <a href="#connect" class="nav-cta">Get Involved</a>
+    </nav>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow eyebrow">A CHILDREN'S MINISTRY</div>
+      <h1>Building foundations,<br><span class="accent">equipping</span> lives.</h1>
+      <p class="lede">We help kids grow in faith, discover the gifts God gave them, and learn what it looks like to serve, love, and lead — one Sunday, one story, one VBS at a time.</p>
+      <div class="vbs-date-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <span>VBS "Stewards of God's Grace" &nbsp;·&nbsp; <b>July 20–25, 2026</b></span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#vbs" class="btn btn-navy">Explore VBS 2026 →</a>
+        <a href="#connect" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="hero-collage">
+      <div class="collage-blob"></div>
+      <div class="collage-tag">Est.<span>2012</span></div>
+      <div class="collage-card-main">
+        <img src="data:image/png;base64,SHIELD_B64" alt="Equipping Lives shield mark">
+      </div>
+      <div class="collage-note">
+        <div class="stars">★★★</div>
+        <p>"To equip the saints for works of ministry."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Growing in Faith</span>
+      <span>Hearts to Serve</span>
+      <span>Building Relationships</span>
+      <span>Discovering God's Purpose</span>
+      <span>Growing in Faith</span>
+      <span>Hearts to Serve</span>
+      <span>Building Relationships</span>
+      <span>Discovering God's Purpose</span>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <div class="section-inner">
+    <div class="philo-grid">
+      <div class="philo-quote">
+        <span class="mark">“</span>
+        And it was He who gave some to be apostles, some to be prophets, some to be evangelists, and some to be pastors and teachers, to equip the saints for works of ministry and to build up the body of Christ.
+      </div>
+      <div class="philo-side">
+        <div class="eyebrow">Our why</div>
+        <h3>Every child is a masterpiece, made on purpose.</h3>
+        <p>We believe kids don't just belong in the story of the church someday — they belong now. Equipping Lives exists to help children know God's Word, discover the gifts they've been given, and find real, practical ways to use them for others.</p>
+        <div class="philo-ref">Ephesians 4:11–12</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pillars" id="pillars">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="eyebrow" style="color:var(--gold-deep);">What we're about</div>
+      <h2>Four things every kid leaves with</h2>
+      <p>Everything we do — Sundays, small groups, VBS — is built around the same four pillars.</p>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="2"><path d="M4 4h7a3 3 0 013 3v13a2.5 2.5 0 00-2.5-2.5H4V4z"/><path d="M20 4h-7a3 3 0 00-3 3v13a2.5 2.5 0 012.5-2.5H20V4z"/></svg>
+        </div>
+        <h3>Growing in Faith</h3>
+        <p>Kids dig into God's Word in ways that stick — through story, song, and scripture memory built for how kids actually learn.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0f2e" stroke-width="2"><path d="M4 12h4l2-3 3 6 2-3h5"/><path d="M12 21C7 17 3 13.5 3 9.5 3 6.5 5.5 4 8.5 4c1.7 0 3 .8 3.5 2 .5-1.2 1.8-2 3.5-2C18.5 4 21 6.5 21 9.5c0 4-4 7.5-9 11.5z"/></svg>
+        </div>
+        <h3>Hearts to Serve</h3>
+        <p>We teach children that their gifts aren't just for them — they're for blessing the people right in front of them.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c2.5 0 4.5 2 4.5 4.5"/></svg>
+        </div>
+        <h3>Building Relationships</h3>
+        <p>Small groups and consistent leaders mean every child is known by name — not just another face in the crowd.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="2"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0114 0c0 4-3 7-7 10z"/><path d="M12 8v6M9 11h6"/></svg>
+        </div>
+        <h3>Discovering God's Purpose</h3>
+        <p>Every child is a masterpiece, made on purpose, with purpose — we help them start to uncover what that means for them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vbs-section" id="vbs">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Vacation Bible School</div>
+      <h2>Stewards of God's Grace</h2>
+      <p>An adventure helping kids discover their gifts, understand how they fit into God's family, and learn to use what they've been given — for His glory. Tap a day to see the large-group and small-group activities.</p>
+      <div class="vbs-dates-row">
+        <div><span>Starts</span><b>Monday, July 20</b></div>
+        <div><span>Ends</span><b>Saturday, July 25</b></div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-line"></div>
+      <div class="timeline-track" id="dayList">
+
+        <div class="day-node">
+          <div class="day-node-top">
+            <div class="day-num">1</div>
+            <div>
+              <div class="day-eyebrow">God Made Me Special</div>
+              <h4>Discovering My Gifts</h4>
+            </div>
+          </div>
+          <div class="day-key">"God made me on purpose, with purpose." — Psalm 139:13–14</div>
+          <div class="day-body">
+            <div class="day-body-inner">
+              <div class="activity large">
+                <span class="tag">Large Group</span>
+                <h5>"God's Masterpiece" Creation Tag</h5>
+                <p>Four "Builders" tag kids, who freeze and strike a pose from creation. A classmate shouts "You are wonderfully made!" to set them free.</p>
+                <p class="connection">Everything God made has shape, purpose, and beauty — especially them.</p>
+              </div>
+              <div class="activity small">
+                <span class="tag">Small Group</span>
+                <h5>"Unique Footprints" Giant Step-Up</h5>
+                <p>Kids step forward when the leader names a trait — "if you love to draw," "if you have brown eyes" — until everyone crosses the line.</p>
+                <p class="connection">Kids see how uniquely God crafted each person's design.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-node">
+          <div class="day-node-top">
+            <div class="day-num">2</div>
+            <div>
+              <div class="day-eyebrow">God Gives Different Gifts</div>
+              <h4>One Body, Many Parts</h4>
+            </div>
+          </div>
+          <div class="day-key">"Different gifts, one purpose." — 1 Corinthians 12:12–27</div>
+          <div class="day-body">
+            <div class="day-body-inner">
+              <div class="activity large">
+                <span class="tag">Large Group</span>
+                <h5>The "One Body" Specialty Relay</h5>
+                <p>Teams of 5–6 cross a relay, each player restricted to one role: the Feet hop, the Eyes guide a blindfolded teammate, the Hands balance a beanbag, the Voice chants backwards.</p>
+                <p class="connection">No single role can win alone — every teammate's part matters.</p>
+              </div>
+              <div class="activity small">
+                <span class="tag">Small Group</span>
+                <h5>The Silent Blueprint Challenge</h5>
+                <p>Kids get secret restrictions — one hand only, no speaking, only blue blocks — and build a tower together in 4 minutes.</p>
+                <p class="connection">When one role is missing, the whole group has to adjust.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-node">
+          <div class="day-node-top">
+            <div class="day-num">3</div>
+            <div>
+              <div class="day-eyebrow">Using My Gifts to Serve</div>
+              <h4>Serving Like Jesus</h4>
+            </div>
+          </div>
+          <div class="day-key">"My gifts are for serving others." — John 13:1–17</div>
+          <div class="day-body">
+            <div class="day-body-inner">
+              <div class="activity large">
+                <span class="tag">Large Group</span>
+                <h5>"Serving Hands" Lifeline Rescue</h5>
+                <p>Two teams stand feet-planted in a line, passing water balloons hand-to-hand from a full bucket to an empty one.</p>
+                <p class="connection">It's all about passing the blessing along, not keeping it for yourself.</p>
+              </div>
+              <div class="activity small">
+                <span class="tag">Small Group</span>
+                <h5>The Scenario Switch-Up</h5>
+                <p>Pairs race through "trouble spots" — spilled crayons, a tipped chair, a sad stuffed animal — and can only move on after they help.</p>
+                <p class="connection">Trains kids' eyes to notice a need and step in right away.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-node">
+          <div class="day-node-top">
+            <div class="day-num">4</div>
+            <div>
+              <div class="day-eyebrow">Being a Good Steward</div>
+              <h4>Don't Bury Your Talent</h4>
+            </div>
+          </div>
+          <div class="day-key">"God wants me to use my gifts faithfully." — Matthew 25:14–30</div>
+          <div class="day-body">
+            <div class="day-body-inner">
+              <div class="activity large">
+                <span class="tag">Large Group</span>
+                <h5>The "Don't Bury It!" Talent Hunt</h5>
+                <p>Three teams match the parable's servants: two race coins back for a beanbag toss, while the third buries theirs slowly under cones.</p>
+                <p class="connection">The teams that took action yielded a harvest — the buried coins never grew.</p>
+              </div>
+              <div class="activity small">
+                <span class="tag">Small Group</span>
+                <h5>"Pass the Talent" Circle Challenge</h5>
+                <p>Sitting in a circle, each child names one way they can use a talent for God's glory, then passes a coin along before time runs out.</p>
+                <p class="connection">Talents are meant to stay in motion — shared, not hoarded.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes-strip">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="eyebrow" style="color:var(--gold-deep);">Equipped. Empowered. Loved.</div>
+      <h2>What this looks like in practice</h2>
+    </div>
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <div class="stars">★★★</div>
+        <p>Every child is known by name, prayed for, and given a leader who shows up for them week after week.</p>
+        <div class="who">Building Relationships</div>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★</div>
+        <p>Scripture isn't just heard — it's played, sung, and acted out until it becomes part of how kids see the world.</p>
+        <div class="who">Growing in Faith</div>
+      </div>
+      <div class="quote-card">
+        <div class="stars">★★★</div>
+        <p>From day one, kids practice using their gifts to serve someone else — not just talk about it.</p>
+        <div class="who">Hearts to Serve</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner-wrap">
+  <div class="cta-banner">
+    <h2>Join us this July.</h2>
+    <p>Register a child, volunteer for the week, or just come see what Stewards of God's Grace is all about.</p>
+    <div class="cta-btns">
+      <a href="mailto:equippinglives2012@gmail.com" class="btn btn-navy" style="background:var(--gold); color:var(--navy-deep);">Email us to register →</a>
+      <a href="#connect" class="btn btn-outline" style="border-color:rgba(250,243,227,0.4); color:var(--cream);">Volunteer with us</a>
+    </div>
+  </div>
+</div>
+
+<footer id="connect">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <img src="data:image/png;base64,SHIELD_B64" alt="Equipping Lives shield mark">
+        <span>EQUIPPING LIVES</span>
+      </div>
+      <p>A children's ministry devoted to growing faith-filled kids who know their gifts, love serving others, and discover God's purpose for their lives.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a href="#philosophy">About Us</a>
+      <a href="#pillars">Our Pillars</a>
+      <a href="#vbs">VBS 2026</a>
+    </div>
+    <div class="footer-col">
+      <h5>Get in touch</h5>
+      <a href="mailto:equippinglives2012@gmail.com">equippinglives2012@gmail.com</a>
+      <p style="margin-top:0.5rem;">VBS runs July 20–25, 2026. Email us to register or volunteer.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-tag">Equipped. <span class="g">Empowered.</span> Loved.</div>
+    <div class="fine">Equipping Lives Children's Ministry</div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  document.querySelectorAll('.day-node').forEach(node => {
+    const body = node.querySelector('.day-body');
+    node.addEventListener('click', () => {
+      const isOpen = node.classList.contains('open');
+      document.querySelectorAll('.day-node').forEach(n => {
+        n.classList.remove('open');
+        n.querySelector('.day-body').style.maxHeight = null;
+      });
+      if(!isOpen){
+        node.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+  document.querySelector('.day-node').click();
+</script>
+
+</body>
+</html>
